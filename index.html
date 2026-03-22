@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Thingyan QR Effect</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(to bottom, #a2f7f7, #f7e9a2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 36px;
+      color: #ff4500;
+    }
+
+    .qr-reader {
+      width: 300px;
+      margin: 20px auto;
+    }
+
+    .effect {
+      font-size: 48px;
+      margin-top: 30px;
+      opacity: 0;
+      transform: scale(0);
+      transition: all 0.8s ease;
+    }
+
+    .effect.show {
+      opacity: 1;
+      transform: scale(1.5);
+      color: #00bfff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Happy Thingyan 🎉</h1>
+    <div id="qr-reader" class="qr-reader"></div>
+    <div id="effect" class="effect">💦 Splash!</div>
+  </div>
+
+  <!-- QR code library -->
+  <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+
+  <script>
+    // QR code scanner setup
+    const qrReader = new Html5Qrcode("qr-reader");
+
+    function onScanSuccess(decodedText, decodedResult) {
+      console.log(`Scanned: ${decodedText}`);
+
+      // Show effect
+      const effectEl = document.getElementById("effect");
+      effectEl.classList.add("show");
+
+      // Hide effect after 2 sec
+      setTimeout(() => {
+        effectEl.classList.remove("show");
+      }, 2000);
+
+      // Stop scanning after first success
+      qrReader.stop().then(ignore => {
+        console.log("QR scanning stopped.");
+      }).catch(err => {
+        console.error("Stop failed:", err);
+      });
+    }
+
+    // Start scanning
+    qrReader.start(
+      { facingMode: "environment" }, 
+      { fps: 10, qrbox: 250 },
+      onScanSuccess
+    );
+  </script>
+</body>
+</html>
